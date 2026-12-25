@@ -20,7 +20,7 @@ Choose this path if you want:
 ## 1. Clone the repository
 
 ```bash
-git clone https://github.com/matthewmartin/mastodon_is_my_blog.git
+git clone https://github.com/matthewdeanmartin/mastodon_is_my_blog.git
 cd mastodon_is_my_blog
 ```
 

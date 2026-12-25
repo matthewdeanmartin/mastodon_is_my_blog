@@ -1,7 +1,7 @@
 site_name: "Mastodon is My Blog"
 site_description: "User documentation for Mastodon is My Blog (MIMB), a blog-style Mastodon reader, writer, and archive tool."
 site_author: "Matthew Dean Martin"
-repo_url: "https://github.com/matthewmartin/mastodon_is_my_blog"
+repo_url: "https://github.com/matthewdeanmartin/mastodon_is_my_blog"
 edit_uri: "edit/main/rtd/"
 docs_dir: "rtd"
 theme:

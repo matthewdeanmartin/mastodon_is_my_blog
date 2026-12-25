@@ -22,7 +22,7 @@ You will need:
 ## Option 1: run from a cloned checkout
 
 ```bash
-git clone https://github.com/matthewmartin/mastodon_is_my_blog.git
+git clone https://github.com/matthewdeanmartin/mastodon_is_my_blog.git
 cd mastodon_is_my_blog
 uv sync
 ```
@@ -52,7 +52,7 @@ npm start
 If you prefer a tool-style install:
 
 ```bash
-uv tool install --from git+https://github.com/matthewmartin/mastodon_is_my_blog.git mastodon_is_my_blog
+uv tool install --from git+https://github.com/matthewdeanmartin/mastodon_is_my_blog.git mastodon_is_my_blog
 ```
 
 Then run:

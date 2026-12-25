@@ -24,7 +24,7 @@ You will still need:
 If you are installing straight from the repository:
 
 ```bash
-pipx install git+https://github.com/matthewmartin/mastodon_is_my_blog.git
+pipx install git+https://github.com/matthewdeanmartin/mastodon_is_my_blog.git
 ```
 
 If you already cloned the repository:
