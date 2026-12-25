@@ -119,7 +119,7 @@ async def list_groups(
 async def get_group_posts(
     group_id: int,
     identity_id: int = Query(...),
-    tab: str = Query("text", enum=["text", "videos", "jobs", "software", "news", "links"]),
+    tab: str = Query("text", json_schema_extra={"enum": ["text", "videos", "jobs", "software", "news", "links"]}),
     limit: int = Query(DEFAULT_LIMIT, ge=1, le=MAX_LIMIT),
     before: str | None = Query(None),
     shuffle: bool = Query(False),
@@ -275,7 +275,7 @@ async def get_group_people(
     group_id: int,
     identity_id: int = Query(...),
     limit: int = Query(50, ge=1, le=200),
-    sort: str = Query("posts", enum=["posts", "recent", "engagement"]),
+    sort: str = Query("posts", json_schema_extra={"enum": ["posts", "recent", "engagement"]}),
     exclude_followed: bool = Query(False),
     meta: MetaAccount = Depends(get_current_meta_account),
 ) -> list[dict]:

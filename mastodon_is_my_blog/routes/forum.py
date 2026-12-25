@@ -53,14 +53,16 @@ async def get_forum_threads(
     identity_id: int = Query(...),
     top_filter: str = Query(
         "recent",
-        enum=[
-            "questions",
-            "friends_started",
-            "popular",
-            "recent",
-            "mine",
-            "participating",
-        ],
+        json_schema_extra={
+            "enum": [
+                "questions",
+                "friends_started",
+                "popular",
+                "recent",
+                "mine",
+                "participating",
+            ]
+        },
     ),
     hashtag: list[str] = Query(default=[]),
     uncommon_word: list[str] = Query(default=[]),
