@@ -14,6 +14,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     # web backend
@@ -38,12 +39,8 @@ dependencies = [
     "duckdb>=1.1",
     # forum topic extraction
     "wordfreq>=3.0",
-    "spacy>=3.7; python_version < '3.14'",
-    # scikit-learn has no cp315 wheel and its scipy build needs a Fortran
-    # compiler, so it is gated like spacy above. Both are imported lazily
-    # inside the functions that use them; without them the forum topic
-    # facets degrade to empty, which the app already handles.
-    "scikit-learn>=1.4; python_version < '3.15'",
+    "spacy>=3.7",
+    "scikit-learn>=1.4",
     "pytz>=2025.2",
     # hosted (server-mode) tenancy: session validation + token encryption at rest
     "pyjwt>=2.8",
@@ -162,8 +159,9 @@ dev = [
     # Requires Python >=3.13 (matches the mock's requires-python); on older
     # interpreters the integration suite skips itself.
     "mastodon_mock[test]; python_version >= '3.13'",
-    "keepachangelog-manager-fork[fast]>=6.8.0; python_version < '3.15'",
-    "keepachangelog-manager-fork[stdlib]>=6.8.0; python_version >= '3.15'",
+    # google-re2 (the fast extra) has cp315 macOS wheels only for macOS 15+.
+    "keepachangelog-manager-fork[fast]>=6.8.0; python_version < '3.15' or sys_platform != 'darwin'",
+    "keepachangelog-manager-fork[stdlib]>=6.8.0; python_version >= '3.15' and sys_platform == 'darwin'",
 ]
 
 # changelogmanager (keepachangelog-manager-fork) drives the release workflows.

@@ -2,8 +2,10 @@ version = 1
 revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
-    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'darwin'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'darwin'",
     "python_full_version == '3.14.*'",
     "python_full_version == '3.13.*'",
     "python_full_version < '3.13'",
@@ -407,7 +409,7 @@ name = "build"
 version = "1.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "os_name == 'nt'" },
+    { name = "colorama", marker = "(python_full_version < '3.15' and os_name == 'nt') or (os_name == 'nt' and sys_platform != 'darwin')" },
     { name = "packaging" },
     { name = "pyproject-hooks" },
 ]
@@ -2473,8 +2475,8 @@ dependencies = [
     { name = "pyjwt" },
     { name = "python-dotenv" },
     { name = "pytz" },
-    { name = "scikit-learn", marker = "python_full_version < '3.15'" },
-    { name = "spacy", marker = "python_full_version < '3.14'" },
+    { name = "scikit-learn" },
+    { name = "spacy" },
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "uvicorn", extra = ["standard"] },
     { name = "wordfreq" },
@@ -2508,8 +2510,8 @@ dev = [
     { name = "isort" },
     { name = "jiggle-version" },
     { name = "keepachangelog-manager-fork" },
-    { name = "keepachangelog-manager-fork", extra = ["fast"], marker = "python_full_version < '3.15'" },
-    { name = "keepachangelog-manager-fork", marker = "python_full_version >= '3.15'" },
+    { name = "keepachangelog-manager-fork", extra = ["fast"], marker = "python_full_version < '3.15' or sys_platform != 'darwin'" },
+    { name = "keepachangelog-manager-fork", marker = "python_full_version >= '3.15' and sys_platform == 'darwin'" },
     { name = "mastodon-mock", extra = ["test"], marker = "python_full_version >= '3.13'" },
     { name = "mdformat" },
     { name = "metametameta" },
@@ -2566,8 +2568,8 @@ requires-dist = [
     { name = "pyjwt", specifier = ">=2.8" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "pytz", specifier = ">=2025.2" },
-    { name = "scikit-learn", marker = "python_full_version < '3.15'", specifier = ">=1.4" },
-    { name = "spacy", marker = "python_full_version < '3.14'", specifier = ">=3.7" },
+    { name = "scikit-learn", specifier = ">=1.4" },
+    { name = "spacy", specifier = ">=3.7" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0" },
     { name = "sqlalchemy-libsql", marker = "extra == 'turso'", specifier = ">=0.2" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.34" },
@@ -2590,8 +2592,8 @@ dev = [
     { name = "interrogate", marker = "python_full_version >= '3.8'", specifier = ">=1.5.0" },
     { name = "isort" },
     { name = "jiggle-version", specifier = ">=2.1.0" },
-    { name = "keepachangelog-manager-fork", extras = ["fast"], marker = "python_full_version < '3.15'", specifier = ">=6.8.0" },
-    { name = "keepachangelog-manager-fork", extras = ["stdlib"], marker = "python_full_version >= '3.15'", specifier = ">=6.8.0" },
+    { name = "keepachangelog-manager-fork", extras = ["fast"], marker = "python_full_version < '3.15' or sys_platform != 'darwin'", specifier = ">=6.8.0" },
+    { name = "keepachangelog-manager-fork", extras = ["stdlib"], marker = "python_full_version >= '3.15' and sys_platform == 'darwin'", specifier = ">=6.8.0" },
     { name = "mastodon-mock", extras = ["test"], marker = "python_full_version >= '3.13'" },
     { name = "mdformat" },
     { name = "mdformat", marker = "python_full_version >= '3.8'", specifier = ">=0.5.0" },
