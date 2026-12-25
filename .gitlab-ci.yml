@@ -32,7 +32,7 @@ stages:
       - .venv/
 
 .node-base: &node-base
-  image: node:22-slim
+  image: node:26-slim
   before_script:
     - cd web && npm ci --prefer-offline
   cache:
@@ -58,7 +58,7 @@ install-backend:
 
 install-frontend:
   stage: install
-  image: node:22-slim
+  image: node:26-slim
   script:
     - cd web && npm ci --prefer-offline
   cache:

@@ -1,6 +1,6 @@
 // web/src/app/content-hub-tabs.component.ts
 // Text and Jobs tab components — only meaningful when a hashtag group is selected.
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { ApiService } from './api.service';
@@ -188,6 +188,7 @@ const TAB_STYLES = `
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TAB_STYLES],
 })
 export class ContentHubTextComponent implements OnInit, OnDestroy {
@@ -403,6 +404,7 @@ export class ContentHubTextComponent implements OnInit, OnDestroy {
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TAB_STYLES],
 })
 export class ContentHubJobsComponent implements OnInit, OnDestroy {

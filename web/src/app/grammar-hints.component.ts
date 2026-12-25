@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { SpellcheckMatch } from './mastodon';
 
@@ -6,6 +6,7 @@ import { SpellcheckMatch } from './mastodon';
   selector: 'app-grammar-hints',
   standalone: true,
   imports: [],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div>
       <div

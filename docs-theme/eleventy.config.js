@@ -1,6 +1,30 @@
-import path from "node:path";
+import { registerHooks } from "node:module";
+import { pathToFileURL } from "node:url";
 
-import eleventyPluginPack11ty from "eleventy-plugin-pack11ty";
+// Pack11ty 2.6.1 imports absolute filesystem paths instead of file URLs.
+// Limit the Windows compatibility shim to imports originating in that plugin.
+if (process.platform === "win32") {
+	registerHooks({
+		resolve(specifier, context, nextResolve) {
+			if (
+				specifier === "fast-glob" &&
+				context.conditions.includes("import") &&
+				context.parentURL?.endsWith("/eleventy-plugin-pack11ty/eleventy-plugin-pack11ty.js")
+			) {
+				return nextResolve(new URL("./pack11ty-glob.mjs", import.meta.url).href, context);
+			}
+			if (
+				context.parentURL?.includes("/node_modules/eleventy-plugin-pack11ty/") &&
+				/^[A-Za-z]:[\\/]/.test(specifier)
+			) {
+				specifier = pathToFileURL(specifier).href;
+			}
+			return nextResolve(specifier, context);
+		},
+	});
+}
+
+const { default: eleventyPluginPack11ty } = await import("eleventy-plugin-pack11ty");
 
 const isProd = process.env.ELEVENTY_RUN_MODE === "build";
 
@@ -10,7 +34,7 @@ export default async function (eleventyConfig) {
 	// ------------------------------------------------------------------------
 
 	const { responsiverConfig } = await import(
-		path.join(import.meta.dirname, "src/_11ty/images-responsiver-config.js")
+		new URL("./src/_11ty/images-responsiver-config.js", import.meta.url)
 	);
 
 	const pack11tyConfig = {

@@ -1,5 +1,5 @@
 // src/app/image-feed.component.ts
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from './api.service';
 import { Router } from '@angular/router';
 import { ContentHubStateService } from './content-hub-state.service';
@@ -105,6 +105,7 @@ interface ImagePost {
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .image-feed-container {

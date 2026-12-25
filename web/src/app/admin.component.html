@@ -298,7 +298,7 @@
           <div class="row">
             <div>
               <strong>Status:</strong> Connected<br />
-              <small class="muted">Last Sync: {{ status?.last_sync | date: 'medium' }}</small>
+              <small class="muted">Last Sync: {{ $safeNavigationMigration(status?.last_sync) | date: 'medium' }}</small>
             </div>
             <button class="secondary" (click)="sync()" [disabled]="syncing">
               {{ syncing ? 'Syncing...' : 'Force Refresh Cache' }}

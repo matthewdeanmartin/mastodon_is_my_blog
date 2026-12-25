@@ -1,5 +1,5 @@
 // web/src/app/content-hub-group.component.ts
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -27,6 +27,7 @@ interface PostViewModel {
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: 'content-hub-group.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .group-header {

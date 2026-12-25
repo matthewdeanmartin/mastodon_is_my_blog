@@ -1,5 +1,5 @@
 // src/app/app.component.ts
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import {
   ActivatedRoute,
@@ -62,6 +62,7 @@ const emptyCount = () => ({ total: 0, unseen: 0 });
     FormsModule,
     ConnectAccountComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnInit, OnDestroy {

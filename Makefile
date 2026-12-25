@@ -11,6 +11,7 @@ application_detach:
 
 .DEFAULT_GOAL := help
 UV ?= uv
+FRONTEND_PORT ?= 4201
 MAKEFLAGS += --no-print-directory
 export PYTHONUTF8 := 1
 
@@ -114,9 +115,13 @@ install-blog:
 # Run both servers as Git Bash background jobs. If either server exits, stop
 # the other one too; Ctrl+C follows the same cleanup path.
 define run_dev_servers
-	@trap 'kill $$backend_pid $$frontend_pid 2>/dev/null || true' INT TERM EXIT; \
+	@FRONTEND_PORT=$$(node scripts/dev-port.mjs $(FRONTEND_PORT)) || exit $$?; \
+		export FRONTEND_PORT; \
+		export FRONTEND_URL="http://localhost:$$FRONTEND_PORT"; \
+		echo "Frontend: $$FRONTEND_URL"; \
+		trap 'kill $$backend_pid $$frontend_pid 2>/dev/null || true' INT TERM EXIT; \
 		make $(1) & backend_pid=$$!; \
-		make dev-frontend & frontend_pid=$$!; \
+		make dev-frontend FRONTEND_PORT=$$FRONTEND_PORT FRONTEND_PORT_SELECTED=1 & frontend_pid=$$!; \
 		wait -n $$backend_pid $$frontend_pid; status=$$?; \
 		kill $$backend_pid $$frontend_pid 2>/dev/null || true; \
 		wait $$backend_pid $$frontend_pid 2>/dev/null || true; \
@@ -127,22 +132,20 @@ endef
 dev:
 	@echo "Starting backend and frontend servers..."
 	@echo "Backend: http://localhost:8100"
-	@echo "Frontend: http://localhost:4201"
 	@echo ""
 	$(call run_dev_servers,dev-backend)
 
 dev-sqlite:
 	@echo "Starting SQLite backend and frontend servers..."
 	@echo "Backend: http://localhost:8100"
-	@echo "Frontend: http://localhost:4201"
 	@echo ""
 	$(call run_dev_servers,dev-backend-sqlite)
 
 # Run backend development server
 dev-backend:
 	@echo "Starting FastAPI server on http://localhost:8100 (Postgres from DB_URL)"
-	$(UV) run python -m mastodon_is_my_blog.dev_database
-	$(UV) run python -m uvicorn mastodon_is_my_blog.main:app --reload --host 0.0.0.0 --port 8100
+	$(UV) run --extra postgres python -m mastodon_is_my_blog.dev_database
+	$(UV) run --extra postgres python -m uvicorn mastodon_is_my_blog.main:app --reload --host 0.0.0.0 --port 8100
 
 dev-backend-sqlite:
 	@echo "Starting FastAPI server on http://localhost:8100 (SQLite: app.db)"
@@ -155,7 +158,7 @@ dev-backend-sqlite:
 # Pair with `make serve-hosted` in C:\github\mimb_co.
 dev-server-mode:
 	@echo "Starting mimb product server (server mode, Postgres) on http://localhost:8100"
-	$(UV) run python -m mastodon_is_my_blog.dev_database
+	$(UV) run --extra postgres python -m mastodon_is_my_blog.dev_database
 	MIMB_MODE=server \
 	SESSION_SIGNING_KEY=$${SESSION_SIGNING_KEY:-dev-insecure-signing-key-change-me} \
 	TOKEN_ENCRYPTION_KEY=$${TOKEN_ENCRYPTION_KEY:-FzAkGyqDKck9qAqt4gcqV1ekRkLHECau1ztHVgT-Iig=} \
@@ -164,7 +167,7 @@ dev-server-mode:
 	EXPORT_DIR=$${EXPORT_DIR:-exports} \
 	ACCOUNT_PORTAL_URL=$${ACCOUNT_PORTAL_URL:-http://localhost:8051} \
 	FRONTEND_URL=$${FRONTEND_URL:-http://localhost:8100} \
-	$(UV) run python -m uvicorn mastodon_is_my_blog.main:app --host 127.0.0.1 --port 8100
+	$(UV) run --extra postgres python -m uvicorn mastodon_is_my_blog.main:app --host 127.0.0.1 --port 8100
 
 dev-server-mode-sqlite:
 	@echo "Starting mimb product server (server mode, SQLite) on http://localhost:8100"
@@ -200,8 +203,12 @@ dev-mock:
 
 # Run frontend development server
 dev-frontend:
-	@echo "Starting Angular dev server on http://localhost:4200"
-	cd web && ng serve web --port 4201 --open
+	@port=$(FRONTEND_PORT); \
+		if [ "$(FRONTEND_PORT_SELECTED)" != "1" ]; then \
+			port=$$(node scripts/dev-port.mjs $$port) || exit $$?; \
+		fi; \
+		echo "Starting Angular dev server on http://localhost:$$port"; \
+		cd web && NG_FORCE_TTY=0 node node_modules/@angular/cli/bin/ng.js serve web --port $$port --open
 
 # Build Angular frontend for production only (no Python wheel)
 build:

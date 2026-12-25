@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, inject } from '@angular/core';
+import { Component, Input, OnChanges, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ApiService } from './api.service';
@@ -8,6 +8,7 @@ import { MastodonStatus } from './mastodon';
   selector: 'app-reply-context-panel',
   standalone: true,
   imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (loading) {
       <div class="muted" style="padding: 12px; text-align: center;">Loading context…</div>

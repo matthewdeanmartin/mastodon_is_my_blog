@@ -15,6 +15,8 @@ module.exports = defineConfig([
     ],
     processor: angular.processInlineTemplates,
     rules: {
+      // Angular 22 made OnPush the default; these components predate it and use Eager.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       "@angular-eslint/directive-selector": [
         "error",
         {

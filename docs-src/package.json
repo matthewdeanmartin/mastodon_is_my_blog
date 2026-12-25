@@ -12,10 +12,13 @@
     "serve": "npm run export:data && npm run build:styles && eleventy --serve"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6",
-    "sass": "^1.104.0"
+    "@11ty/eleventy": "^3.1.8",
+    "sass": "^1.109.0"
   },
   "dependencies": {
     "modern-css-reset": "^1.4.0"
+  },
+  "engines": {
+    "node": ">=26 <27"
   }
 }

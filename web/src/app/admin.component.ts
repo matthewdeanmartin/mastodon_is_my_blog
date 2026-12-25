@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from './api.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -47,6 +47,7 @@ export type AdminSection =
   standalone: true,
   imports: [CommonModule, FormsModule, ConnectAccountComponent],
   templateUrl: 'admin.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .admin-layout {

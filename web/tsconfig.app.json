@@ -13,5 +13,13 @@
     "src/**/*.spec.ts",
     "src/main.lite.ts",
     "src/lite/**/*.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

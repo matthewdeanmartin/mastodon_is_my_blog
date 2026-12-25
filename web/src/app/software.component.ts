@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService } from './api.service';
 import { Router } from '@angular/router';
@@ -152,6 +152,7 @@ function hubToFeedPost(p: ContentHubPost): ContentFeedPost {
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [SHARED_STYLES],
 })
 export class SoftwareFeedComponent implements OnInit, OnDestroy {
@@ -323,6 +324,7 @@ export class SoftwareFeedComponent implements OnInit, OnDestroy {
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [SHARED_STYLES],
 })
 export class LinksFeedComponent implements OnInit, OnDestroy {
@@ -495,6 +497,7 @@ export class LinksFeedComponent implements OnInit, OnDestroy {
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [SHARED_STYLES],
 })
 export class NewsFeedComponent implements OnInit, OnDestroy {

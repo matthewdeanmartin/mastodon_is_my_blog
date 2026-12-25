@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, debounceTime, takeUntil } from 'rxjs';
 import { ApiService } from './api.service';
@@ -24,6 +24,7 @@ type Visibility = 'public' | 'unlisted' | 'private' | 'direct';
     LivePreviewPaneComponent,
     GrammarHintsComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: 'write.component.html',
 })
 export class WriteComponent implements OnInit, OnDestroy {

@@ -181,7 +181,7 @@ def allowed_origins() -> list[str]:
         if not origins and os.environ.get("APP_BASE_URL"):
             origins = [os.environ["APP_BASE_URL"].rstrip("/")]
         return origins
-    return [
+    origins = [
         "http://localhost:4200",
         "http://localhost:4201",
         "http://localhost:8080",
@@ -193,6 +193,9 @@ def allowed_origins() -> list[str]:
         "http://127.0.0.1:3000",
         "http://127.0.0.1:8100",
     ]
+    if frontend_url := os.environ.get("FRONTEND_URL"):
+        origins.append(frontend_url.rstrip("/"))
+    return origins
 
 
 app.add_middleware(

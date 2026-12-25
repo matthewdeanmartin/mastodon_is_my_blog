@@ -112,7 +112,7 @@
           <button type="button" class="danger" (click)="discardDraft()">Discard</button>
         }
         <a
-          [href]="storage.connection()?.instanceUrl + '/publish'"
+          [href]="$safeNavigationMigration(storage.connection()?.instanceUrl) + '/publish'"
           target="_blank"
           rel="noopener noreferrer"
           >Instance composer ↗</a

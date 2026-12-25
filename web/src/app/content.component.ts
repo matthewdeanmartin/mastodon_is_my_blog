@@ -1,5 +1,5 @@
 // src/app/content.component.ts
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterOutlet, Router } from '@angular/router';
 
 import { ApiService } from './api.service';
@@ -75,6 +75,7 @@ import { Subscription } from 'rxjs';
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .content-layout {

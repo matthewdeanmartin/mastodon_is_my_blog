@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { DraftNode } from './mastodon';
 import { mastodonLength } from './mastodon-length';
@@ -7,6 +7,7 @@ import { mastodonLength } from './mastodon-length';
   selector: 'app-live-preview-pane',
   standalone: true,
   imports: [],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div style="height: 100%;">
       @if (nodes.length === 0 || !nodes[0].body.trim()) {

@@ -22,6 +22,13 @@ export interface LiteAccount {
   last_status_at?: string | null;
 }
 
+/** An account handle selected for a bulk follow, optionally already resolved. */
+export interface LiteFollowCandidate {
+  acct: string;
+  displayName?: string;
+  account?: LiteAccount;
+}
+
 export interface LiteTag {
   name: string;
 }

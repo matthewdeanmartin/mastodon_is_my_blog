@@ -7,6 +7,7 @@ import {
   Output,
   ViewChild,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { EditorEngineRegistry } from './editor-engine.registry';
@@ -15,6 +16,7 @@ import { EditorEngineRegistry } from './editor-engine.registry';
   selector: 'app-plain-textarea-editor',
   standalone: true,
   imports: [FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <textarea
       #ta
