@@ -5,7 +5,7 @@ description = "A personal Mastodon reader and blog management tool"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
-keywords = ["mastodon", "fediverse", "blog"]
+keywords = ["mastodon", "mastodon-client", "fediverse", "blogging"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
@@ -15,6 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content :: News/Diary",
 ]
 dependencies = [
     # web backend
