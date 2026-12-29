@@ -87,8 +87,9 @@ jobs:
         with:
           node-version: '26'
           package-manager-cache: false
-      - name: Pin npm
-        run: npm install -g npm@11.10.0
+      - name: Install the latest npm
+        shell: bash
+        run: bash "$GITHUB_WORKSPACE/.github/npm.sh"
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.4.2
         with:
@@ -101,12 +102,12 @@ jobs:
         env:
           EXPECTED: ${{ needs.bump.outputs.version }}
         run: |
-          WHEEL=$(ls dist/*.whl 2>/dev/null | head -1)
+          WHEEL=$(find dist -name '*.whl' -print -quit)
           if [ -z "$WHEEL" ]; then
             echo "::error::No wheel found in dist/"
             exit 1
           fi
-          if ! echo "$WHEEL" | grep -q "${EXPECTED}"; then
+          if [[ "$WHEEL" != *"$EXPECTED"* ]]; then
             echo "::error::Wheel ${WHEEL} does not contain expected version ${EXPECTED}"
             exit 1
           fi
